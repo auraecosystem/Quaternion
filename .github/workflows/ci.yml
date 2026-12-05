@@ -76,13 +76,13 @@ jobs:
       VERSION: ${{ needs.Prepare.outputs.version }}
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
         submodules: ${{ matrix.composition == 'own-quotient' }}
 
     - name: Install Qt (non-Linux)
       if: "!startsWith(matrix.os, 'ubuntu')"
-      uses: jurplel/install-qt-action@v4.1.1
+      uses: jurplel/install-qt-action@c6c7281365daef91a238e1c2ddce4eaa94a2991d # v4.1.1
       with:
         version: "6.6"
         cache: true
@@ -117,7 +117,7 @@ jobs:
             >>$GITHUB_ENV
 
     - name: Setup MSVC environment
-      uses: ilammy/msvc-dev-cmd@v1
+      uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
       if: startsWith(matrix.os, 'windows')
       with:
         arch: x64
@@ -247,7 +247,7 @@ jobs:
 
     - name: Store artefacts
       if: steps.package.outputs.path != ''
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
         name: quaternion-${{ env.VERSION }}-${{ runner.os }}
         path: ${{ steps.package.outputs.path }}
@@ -265,14 +265,14 @@ jobs:
     steps:
     - name: Retrieve artefacts
       id: get-package
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
       with:
         name: quaternion-${{ needs.Prepare.outputs.version}}-${{ matrix.type }}
         path: package
 
     - name: Upload artefacts to Cloudsmith (interim builds)
       if: needs.Prepare.outputs.reftype != 'tags' # Tags will go to GitHub Releases
-      uses: cloudsmith-io/action@v0.5.1
+      uses: cloudsmith-io/action@cade9e5d731f4d3fc704b8cb24d46b749f91470e # v0.5.1
       with:
         api-key: '${{ secrets.CLOUDSMITH_API_KEY }}'
         format: raw
@@ -289,7 +289,7 @@ jobs:
 
     - name: Upload artefact to GitHub Releases (tag builds)
       if: needs.Prepare.outputs.reftype == 'tags' && matrix.type != 'Linux'
-      uses: ncipollo/release-action@v1
+      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         commit: dev
